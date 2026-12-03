@@ -1,0 +1,6 @@
+{
+  "name": "GOURMET HOUSE",
+  "description": "Experience food beyond imagination. Luxury culinary storefront featuring chef-crafted burgers, wood-fired pizza, handmade pasta, royal Indian cuisine, patisserie, and artisan beverages.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
