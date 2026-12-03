@@ -106,11 +106,22 @@ const STORAGE_KEYS = {
 
 function safeReadStorage<T>(key: string, fallback: T): T {
   try {
-    const raw = localStorage.getItem(key);
+    const raw = window.localStorage.getItem(key);
     if (!raw) return fallback;
-    return JSON.parse(raw) as T;
+    const parsed = JSON.parse(raw) as unknown;
+    if (parsed === null || parsed === undefined) return fallback;
+    if (Array.isArray(fallback) && !Array.isArray(parsed)) return fallback;
+    return parsed as T;
   } catch {
     return fallback;
+  }
+}
+
+function safeWriteStorage(key: string, value: unknown): void {
+  try {
+    window.localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // Ignore storage quota or strict privacy mode errors
   }
 }
 
@@ -166,31 +177,31 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.products, JSON.stringify(products));
+    safeWriteStorage(STORAGE_KEYS.products, products);
   }, [products]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.cart, JSON.stringify(cart));
+    safeWriteStorage(STORAGE_KEYS.cart, cart);
   }, [cart]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.coupon, JSON.stringify(appliedCoupon));
+    safeWriteStorage(STORAGE_KEYS.coupon, appliedCoupon);
   }, [appliedCoupon]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.wishlist, JSON.stringify(wishlist));
+    safeWriteStorage(STORAGE_KEYS.wishlist, wishlist);
   }, [wishlist]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.customers, JSON.stringify(customers));
+    safeWriteStorage(STORAGE_KEYS.customers, customers);
   }, [customers]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.user, JSON.stringify(currentUser));
+    safeWriteStorage(STORAGE_KEYS.user, currentUser);
   }, [currentUser]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.orders, JSON.stringify(orders));
+    safeWriteStorage(STORAGE_KEYS.orders, orders);
   }, [orders]);
 
   useEffect(() => {
@@ -456,7 +467,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
     const creds = safeReadStorage<Record<string, string>>(STORAGE_KEYS.credentials, {});
     creds[cleanEmail] = demoHash(data.password);
-    localStorage.setItem(STORAGE_KEYS.credentials, JSON.stringify(creds));
+    safeWriteStorage(STORAGE_KEYS.credentials, creds);
 
     const newCustomer: CustomerProfile = {
       id: `cust-${Date.now()}`,

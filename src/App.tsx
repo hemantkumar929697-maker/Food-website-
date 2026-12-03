@@ -81,10 +81,57 @@ const AppShell: React.FC = () => {
   );
 };
 
+class AppErrorBoundary extends React.Component<
+  { children: React.ReactNode },
+  { hasError: boolean }
+> {
+  constructor(props: { children: React.ReactNode }) {
+    super(props);
+    this.state = { hasError: false };
+  }
+
+  static getDerivedStateFromError(): { hasError: boolean } {
+    return { hasError: true };
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="min-h-screen flex flex-col items-center justify-center bg-[#FAF8F4] text-[#141416] px-6 text-center space-y-4">
+          <h1 className="font-serif text-3xl font-semibold">GOURMET HOUSE</h1>
+          <p className="text-sm text-[#141416]/70 max-w-md">
+            A display state error occurred while restoring your session. Resetting local session
+            storage restores the storefront cleanly.
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              try {
+                Object.keys(window.localStorage)
+                  .filter((k) => k.startsWith('gh_'))
+                  .forEach((k) => window.localStorage.removeItem(k));
+              } catch {
+                // ignore
+              }
+              window.location.reload();
+            }}
+            className="rounded-lg bg-[#141416] px-6 py-3 text-sm font-semibold text-[#FAF8F4]"
+          >
+            Reset Session & Reload
+          </button>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 export default function App() {
   return (
-    <StoreProvider>
-      <AppShell />
-    </StoreProvider>
+    <AppErrorBoundary>
+      <StoreProvider>
+        <AppShell />
+      </StoreProvider>
+    </AppErrorBoundary>
   );
 }

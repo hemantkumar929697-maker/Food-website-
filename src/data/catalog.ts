@@ -1,6 +1,12 @@
 import { CategoryName, Coupon, Product } from '../types';
+import heroSpreadImg from '../assets/images/hero_gourmet_spread_1796295280194.jpg';
+import wagyuBurgerImg from '../assets/images/dish_wagyu_burger_1796295281180.jpg';
+import trufflePizzaImg from '../assets/images/dish_truffle_pizza_1796295279600.jpg';
+import lobsterPastaImg from '../assets/images/dish_lobster_pasta_1796295280535.jpg';
+import indianRoyalImg from '../assets/images/dish_indian_royal_1796295281185.jpg';
+import chocolateDessertImg from '../assets/images/dish_chocolate_dessert_1796295281818.jpg';
 
-export const HERO_IMAGE_URL = '/src/assets/images/hero_gourmet_spread_1796295280194.jpg';
+export const HERO_IMAGE_URL = heroSpreadImg;
 
 export const CATEGORY_LIST: {
   name: CategoryName;
@@ -67,7 +73,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     featured: true,
     bestSeller: true,
     available: true,
-    imageUrl: '/src/assets/images/dish_wagyu_burger_1796295281180.jpg',
+    imageUrl: wagyuBurgerImg,
     illustrationStyle: 'burger-wagyu',
     pairingNote: 'Pairs remarkably with Smoked Rosemary Espresso Elixir',
     customizations: [
@@ -179,7 +185,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     featured: true,
     bestSeller: true,
     available: true,
-    imageUrl: '/src/assets/images/dish_truffle_pizza_1796295279600.jpg',
+    imageUrl: trufflePizzaImg,
     illustrationStyle: 'pizza-truffle',
     pairingNote: 'Ideal with Blood Orange Negroni Zero',
     customizations: [
@@ -291,7 +297,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     featured: true,
     bestSeller: true,
     available: true,
-    imageUrl: '/src/assets/images/dish_lobster_pasta_1796295280535.jpg',
+    imageUrl: lobsterPastaImg,
     illustrationStyle: 'pasta-lobster',
     pairingNote: 'Pairs gracefully with Yuzu & White Tea Sparkling Infusion',
     customizations: [
@@ -403,7 +409,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     featured: true,
     bestSeller: true,
     available: true,
-    imageUrl: '/src/assets/images/dish_indian_royal_1796295281185.jpg',
+    imageUrl: indianRoyalImg,
     illustrationStyle: 'indian-makhani',
     pairingNote: 'Traditional pairing: Kashmiri Saffron & Rose Cardamom Lassi',
     customizations: [
@@ -515,7 +521,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     featured: true,
     bestSeller: true,
     available: true,
-    imageUrl: '/src/assets/images/dish_chocolate_dessert_1796295281818.jpg',
+    imageUrl: chocolateDessertImg,
     illustrationStyle: 'dessert-fondant',
     pairingNote: 'Served brilliantly with Smoked Rosemary Espresso Elixir',
     customizations: [
